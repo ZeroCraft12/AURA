@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
@@ -9,22 +9,20 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  // Selalu gunakan dark mode sesuai permintaan user
-  const [mode] = useState('dark');
+  const [mode] = useState('light');
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-theme', 'dark');
-    localStorage.setItem('aura_theme', 'dark');
+    root.setAttribute('data-theme', 'light');
+    localStorage.setItem('aura_theme', 'light');
   }, []);
 
-  const isDark = true;
-  const toggleTheme = () => {}; // No-op since we only have dark mode
+  const isDark = false;
+  const toggleTheme = () => {};
 
   return (
-    <ThemeContext.Provider value={{ mode: 'dark', isDark, toggleTheme, setMode: () => {} }}>
+    <ThemeContext.Provider value={{ mode: 'light', isDark, toggleTheme, setMode: () => {} }}>
       {children}
     </ThemeContext.Provider>
   );
 };
-

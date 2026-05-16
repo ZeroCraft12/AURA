@@ -62,9 +62,9 @@ const ChatPage = ({ user }) => {
   };
 
   const quickReplies = [
-    "Bagaimana arus kas saya bulan ini?",
-    "Apa itu AURA Score?",
-    "Berapa saldo Smart Vault saya?"
+    "Apakah aman jika saya mengeluarkan Rp 5 juta untuk stok barang besok?",
+    "Kapan kas saya diprediksi akan habis bulan ini?",
+    "Bagaimana kondisi keuangan usaha saya bulan ini?"
   ];
 
   return (

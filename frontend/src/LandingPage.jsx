@@ -19,7 +19,7 @@ const LandingPage = ({ onNavigateToAuth }) => {
       id: 'oracle',
       title: 'The Oracle Forecast',
       desc: 'Proyeksi arus kas masa depan secara probabilistik dengan tingkat akurasi tinggi, memberikan pandangan ke depan hingga 90 hari.',
-      icon: <Activity size={32} className="text-indigo-400" />,
+      icon: <Activity size={32} className="text-blue-600" />,
       color: 'from-indigo-500/20 to-indigo-500/0',
       border: 'border-indigo-500/20'
     },
@@ -27,7 +27,7 @@ const LandingPage = ({ onNavigateToAuth }) => {
       id: 'vault',
       title: 'Autonomous Smart Vault',
       desc: 'Sistem micro-hedging otomatis yang menyisihkan dana cadangan berdasarkan prediksi risiko kas, melindungi UMKM dari krisis.',
-      icon: <Wallet size={32} className="text-emerald-400" />,
+      icon: <Wallet size={32} className="text-green-600" />,
       color: 'from-emerald-500/20 to-emerald-500/0',
       border: 'border-emerald-500/20'
     },
@@ -35,7 +35,7 @@ const LandingPage = ({ onNavigateToAuth }) => {
       id: 'score',
       title: 'AURA Score',
       desc: 'Profil kredit alternatif berbasis pola transaksi riil untuk membuka akses permodalan dari perbankan secara lebih mudah.',
-      icon: <TrendingUp size={32} className="text-amber-400" />,
+      icon: <TrendingUp size={32} className="text-amber-600" />,
       color: 'from-amber-500/20 to-amber-500/0',
       border: 'border-amber-500/20'
     }
@@ -45,8 +45,8 @@ const LandingPage = ({ onNavigateToAuth }) => {
     <div className="min-h-screen overflow-hidden selection:bg-indigo-500/30" style={{ background: themeConfig.surface }}>
       
       {/* Background Decor */}
-      <div className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-indigo-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-blue-100/60 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-indigo-100/50 rounded-full blur-[160px] pointer-events-none" />
       
       {/* Navbar */}
       <nav className="relative z-50 flex items-center justify-between px-6 py-6 lg:px-12 backdrop-blur-sm">
@@ -173,14 +173,14 @@ const LandingPage = ({ onNavigateToAuth }) => {
             </ul>
           </div>
           <div className="relative z-10 w-full md:w-auto">
-            <div className="glass-card p-6 rounded-3xl border border-white/10 shadow-2xl bg-indigo-950/40 backdrop-blur-md rotate-3 transform transition-transform hover:rotate-0">
+            <div className="glass-card p-6 rounded-3xl border shadow-lg bg-white rotate-3 transform transition-transform hover:rotate-0" style={{ borderColor: themeConfig.borderColor }}>
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center">
                   <ShieldAlert size={24} className="text-white" />
                 </div>
                 <div>
-                  <div className="text-xs text-indigo-200 font-bold uppercase tracking-widest">Status Proteksi</div>
-                  <div className="text-xl font-black text-white italic">AKTIF (99.9%)</div>
+                  <div className="text-xs text-blue-600 font-bold uppercase tracking-widest">Status Proteksi</div>
+                  <div className="text-xl font-black italic" style={{ color: themeConfig.textPrimary }}>AKTIF (99.9%)</div>
                 </div>
               </div>
               <div className="h-2 w-full bg-indigo-900/50 rounded-full overflow-hidden">

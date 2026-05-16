@@ -7,7 +7,8 @@ import {
 import { 
   AlertCircle, Zap, TrendingUp, ArrowUpRight, ArrowDownRight, Wallet, Bell, 
   Activity, Cpu, ShieldAlert, CheckCircle2, ChevronRight, Calendar, Filter,
-  LayoutDashboard, PieChart, Settings, LogOut, Menu, X, MessageSquare
+  LayoutDashboard, PieChart, Settings, LogOut, Menu, X, MessageSquare,
+  Info, BookOpen, FileDown
 } from 'lucide-react';
 import AuthPage from './AuthPage';
 import LandingPage from './LandingPage';
@@ -20,26 +21,26 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://aura-backend
 
 /* ─── Color token helper ──────────────────────────────────────────────────── */
 const getTokens = () => ({
-  surface0: '#030712',
-  surface1: '#0a0f1f',
-  surface2: '#111827',
-  surface3: '#1e293b',
-  textPrimary: '#f8fafc',
-  textSecondary: '#94a3b8',
-  textMuted: '#475569',
-  textFaint: '#334155',
-  borderSubtle: 'rgba(255,255,255,0.06)',
-  borderDefault: 'rgba(255,255,255,0.10)',
-  borderStrong: 'rgba(255,255,255,0.18)',
-  glassBg: 'rgba(15,23,42,0.60)',
-  cardBg: 'rgba(255,255,255,0.03)',
-  cardShadow: '0 8px 32px rgba(0,0,0,0.40)',
-  hoverBg: 'rgba(255,255,255,0.05)',
-  overlay: 'rgba(2,6,23,0.80)',
-  chartGrid: 'rgba(255,255,255,0.03)',
-  chartAxis: 'rgba(255,255,255,0.20)',
-  tooltipBg: '#0f172a',
-  inputBg: 'rgba(255,255,255,0.04)',
+  surface0: '#f8fafc',
+  surface1: '#ffffff',
+  surface2: '#f1f5f9',
+  surface3: '#e2e8f0',
+  textPrimary: '#0f172a',
+  textSecondary: '#475569',
+  textMuted: '#64748b',
+  textFaint: '#94a3b8',
+  borderSubtle: '#f1f5f9',
+  borderDefault: '#e2e8f0',
+  borderStrong: '#cbd5e1',
+  glassBg: '#ffffff',
+  cardBg: '#ffffff',
+  cardShadow: '0 1px 3px rgba(0,0,0,0.08)',
+  hoverBg: '#f1f5f9',
+  overlay: 'rgba(0,0,0,0.40)',
+  chartGrid: '#e2e8f0',
+  chartAxis: '#94a3b8',
+  tooltipBg: '#ffffff',
+  inputBg: '#f1f5f9',
 });
 
 
@@ -48,7 +49,7 @@ const CustomTooltip = ({ active, payload, label, themeColor }) => {
   if (active && payload && payload.length) {
     const t = getTokens();
     return (
-      <div className="p-4 rounded-2xl shadow-2xl backdrop-blur-xl" style={{ background: 'rgba(15,23,42,0.95)', border: `1px solid ${t.borderDefault}` }}>
+      <div className="p-4 rounded-2xl shadow-lg" style={{ background: '#ffffff', border: `1px solid ${t.borderDefault}` }}>
         <p className={`text-[11px] font-black uppercase tracking-widest mb-2 ${themeColor}`}>{new Date(label).toLocaleDateString('id-ID', { dateStyle: 'full' })}</p>
         <div className="flex flex-col gap-1">
           <p className="text-lg font-bold" style={{ color: t.textPrimary }}>Rp {payload[0].value.toLocaleString()}</p>
@@ -67,7 +68,7 @@ const CustomTooltip = ({ active, payload, label, themeColor }) => {
 // --- Skeleton Loader Component ---
 const SkeletonLoader = () => {
   const t = getTokens();
-  const skBg = 'rgba(30,41,59,0.3)';
+  const skBg = '#e2e8f0';
   return (
     <div className="min-h-screen flex p-4 lg:p-10" style={{ background: t.surface0 }}>
       <div className="w-full max-w-7xl mx-auto space-y-8">
@@ -94,9 +95,9 @@ const Toast = ({ message, type, onClose }) => (
     animate={{ opacity: 1, y: 0, scale: 1 }}
     exit={{ opacity: 0, y: 20, scale: 0.9 }}
     className={`fixed bottom-6 right-6 z-[200] px-6 py-4 rounded-2xl border shadow-2xl backdrop-blur-xl max-w-sm ${
-      type === 'success' ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300' :
-      type === 'error' ? 'bg-rose-500/20 border-rose-500/30 text-rose-300' :
-      'bg-indigo-500/20 border-indigo-500/30 text-indigo-300'
+      type === 'success' ? 'bg-green-50 border-green-200 text-green-700' :
+      type === 'error' ? 'bg-red-50 border-red-200 text-red-700' :
+      'bg-blue-50 border-blue-200 text-blue-700'
     }`}
   >
     <div className="flex items-center gap-3">
@@ -384,12 +385,12 @@ const App = () => {
   // Dynamic Theming based on Risk Zone
   const getThemeConfig = (zone) => {
     switch(zone) {
-      case 'Aman': return { color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', fill: '#10b981', icon: <CheckCircle2 size={32} /> };
-      case 'Waspada': return { color: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/20', fill: '#f59e0b', icon: <AlertCircle size={32} /> };
-      case 'Kritis': return { color: 'text-orange-400', bg: 'bg-orange-500/10', border: 'border-orange-500/20', fill: '#fb923c', icon: <ShieldAlert size={32} /> };
-      case 'Bahaya': return { color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20', fill: '#fb7185', icon: <ShieldAlert size={32} /> };
-      case 'Darurat': return { color: 'text-red-500', bg: 'bg-red-500/10', border: 'border-red-500/20', fill: '#ef4444', icon: <Zap size={32} /> };
-      default: return { color: 'text-indigo-400', bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', fill: '#6366f1', icon: <Activity size={32} /> };
+      case 'Aman': return { color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200', fill: '#16a34a', icon: <CheckCircle2 size={32} /> };
+      case 'Waspada': return { color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200', fill: '#d97706', icon: <AlertCircle size={32} /> };
+      case 'Kritis': return { color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', fill: '#ea580c', icon: <ShieldAlert size={32} /> };
+      case 'Bahaya': return { color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200', fill: '#dc2626', icon: <ShieldAlert size={32} /> };
+      case 'Darurat': return { color: 'text-red-700', bg: 'bg-red-100', border: 'border-red-300', fill: '#b91c1c', icon: <Zap size={32} /> };
+      default: return { color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', fill: '#2563eb', icon: <Activity size={32} /> };
     }
   };
 
@@ -415,11 +416,11 @@ const App = () => {
       <div className="min-h-screen flex flex-col lg:flex-row font-sans selection:bg-indigo-500/30 overflow-hidden relative" style={{ background: t.surface0, color: t.textSecondary }}>
 
       
-      {/* Background Dynamic Glow */}
-      <div className={`absolute top-[-10%] left-[-10%] w-96 h-96 ${theme.bg} rounded-full blur-[120px] pointer-events-none opacity-50 transition-colors duration-1000`} />
+      {/* Background Accent */}
+      <div className={`absolute top-[-10%] left-[-10%] w-96 h-96 ${theme.bg} rounded-full blur-[120px] pointer-events-none opacity-30 transition-colors duration-1000`} />
       
       {/* Mobile Navbar */}
-      <div className="lg:hidden flex items-center justify-between p-4 z-50 sticky top-0 backdrop-blur-xl" style={{ borderBottom: `1px solid ${t.borderSubtle}`, background: t.glassBg }}>
+      <div className="lg:hidden flex items-center justify-between p-4 z-50 sticky top-0" style={{ borderBottom: `1px solid ${t.borderDefault}`, background: '#ffffff' }}>
         <div className="flex items-center gap-2">
           <Zap size={20} className={theme.color} />
           <span className="font-black italic tracking-widest" style={{ color: t.textPrimary }}>AURA</span>
@@ -439,8 +440,8 @@ const App = () => {
             animate={{ x: 0 }}
             exit={{ x: -300 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed lg:sticky top-0 left-0 h-screen w-64 flex flex-col items-stretch z-40 backdrop-blur-xl"
-            style={{ borderRight: `1px solid ${t.borderSubtle}`, background: 'rgba(3,7,18,0.95)' }}
+            className="fixed lg:sticky top-0 left-0 h-screen w-64 flex flex-col items-stretch z-40"
+            style={{ borderRight: `1px solid ${t.borderDefault}`, background: '#ffffff' }}
           >
             <div className="hidden lg:flex p-8 mb-4 items-center gap-3">
               <div className={`h-10 w-10 ${theme.bg} rounded-xl flex items-center justify-center shadow-lg`}>
@@ -451,10 +452,10 @@ const App = () => {
 
             <nav className="flex-1 px-4 space-y-2 mt-4 lg:mt-0">
               {[
-                { id: 'overview', icon: <LayoutDashboard size={20} />, label: 'Ikhtisar' },
-                { id: 'analytics', icon: <Activity size={20} />, label: 'Analitik Mendalam' },
+                { id: 'overview', icon: <LayoutDashboard size={20} />, label: 'Ringkasan' },
+                { id: 'analytics', icon: <Activity size={20} />, label: 'Analitik Lanjutan' },
                 { id: 'vault', icon: <Wallet size={20} />, label: 'Brankas Pintar' },
-                { id: 'reports', icon: <PieChart size={20} />, label: 'Laporan Oracle' },
+                { id: 'reports', icon: <PieChart size={20} />, label: 'Laporan' },
                 { id: 'chat', icon: <MessageSquare size={20} />, label: 'AURA Assistant' },
               ].map((item) => (
                 <button 
@@ -527,12 +528,12 @@ const App = () => {
         >
           <div>
             <h2 className="text-3xl font-bold tracking-tight" style={{ color: t.textPrimary }}>
-              {activeTab === 'overview' && 'Kecerdasan Finansial'}
-              {activeTab === 'analytics' && 'Mesin Analitik Mendalam'}
-              {activeTab === 'vault' && 'Brankas Pintar Otonom'}
-              {activeTab === 'reports' && 'Laporan Kecerdasan Oracle'}
+              {activeTab === 'overview' && 'Ringkasan Bisnis'}
+              {activeTab === 'analytics' && 'Analitik Lanjutan'}
+              {activeTab === 'vault' && 'Brankas Pintar'}
+              {activeTab === 'reports' && 'Laporan & Audit'}
             </h2>
-            <p style={{ color: t.textMuted }}>Pemrosesan otonom aktif <span className={`inline-block w-2 h-2 ${theme.bg.replace('/10','')} rounded-full ml-2 animate-pulse`} /></p>
+            <p style={{ color: t.textMuted }}>Data diperbarui secara otomatis <span className={`inline-block w-2 h-2 bg-green-500 rounded-full ml-2 animate-pulse`} /></p>
           </div>
           
           <div className="flex items-center gap-4 lg:gap-6 self-end lg:self-auto">
@@ -585,8 +586,8 @@ const App = () => {
                 {/* Header Banner */}
                 <div className="flex items-center justify-between p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl">
                   <div className="flex items-center gap-3">
-                    <Calendar size={18} className="text-amber-400" />
-                    <span className="text-amber-300 text-sm font-bold">Mode Historis Aktif — Data Terenkripsi AES-256</span>
+                    <Calendar size={18} className="text-amber-600" />
+                    <span className="text-amber-700 text-sm font-bold">Mode Historis Aktif — Riwayat Transaksi Aman</span>
                   </div>
                   <button onClick={() => setTimeframe('realtime')} className="text-xs text-amber-400 font-black uppercase tracking-widest hover:text-amber-200 transition-colors">
                     Kembali ke Waktu Nyata →
@@ -627,7 +628,7 @@ const App = () => {
                       <h4 className="text-xl font-bold text-white flex items-center gap-2">
                         <Activity size={20} className="text-indigo-400" /> Ringkasan Harian
                       </h4>
-                      <p className="text-slate-500 text-sm">Pemasukan vs Pengeluaran dari database terenkripsi</p>
+                      <p style={{ color: t.textMuted }} className="text-sm">Pemasukan vs Pengeluaran harian</p>
                     </div>
                     <div className="flex gap-2">
                       {[7, 30, 60, 90].map(d => (
@@ -728,8 +729,16 @@ const App = () => {
                       </div>
                     </>
                   ) : (
-                    <div className="text-center py-16 text-slate-500 italic">
-                      Tidak ada mutasi ditemukan untuk periode ini.
+                    <div className="flex flex-col items-center justify-center py-16 text-center">
+                      <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6">
+                        <BookOpen size={36} className="text-slate-400" />
+                      </div>
+                      <p className="text-lg font-semibold mb-2" style={{ color: t.textPrimary }}>Belum Ada Riwayat Mutasi</p>
+                      <p className="text-sm mb-6 max-w-sm" style={{ color: t.textMuted }}>Unggah file mutasi bank Anda untuk mulai melihat riwayat transaksi dan analisis keuangan.</p>
+                      <label className="cursor-pointer bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2">
+                        <Zap size={18} /> Unggah Mutasi Bank
+                        <input type="file" accept="image/*,.pdf" onChange={handleFileUpload} className="hidden" />
+                      </label>
                     </div>
                   )}
                 </motion.div>
@@ -753,7 +762,7 @@ const App = () => {
                         <div className="flex-1 space-y-6 text-center lg:text-left">
                           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20">
                             <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
-                            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Siapkan Kecerdasan Finansial Anda</span>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600">Mulai Kelola Keuangan Anda</span>
                           </div>
                           <h2 className="text-4xl lg:text-5xl font-black text-white italic tracking-tighter leading-none">SELAMAT DATANG <br/> DI AURA</h2>
                           <p className="text-slate-400 text-sm lg:text-lg leading-relaxed max-w-xl">
@@ -792,8 +801,8 @@ const App = () => {
                     <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-8">
                       <div className="space-y-2 lg:space-y-4">
                         <div className="flex items-center gap-2 lg:gap-3">
-                          <div className={`${theme.color} animate-float`}>{theme.icon}</div>
-                          <span className={`text-[10px] lg:text-xs font-black uppercase tracking-[0.4em] ${theme.color}`}>Tingkat Prioritas Sistem</span>
+                          <div className={`${theme.color}`}>{theme.icon}</div>
+                          <span className={`text-[10px] lg:text-xs font-bold uppercase tracking-widest ${theme.color}`}>Status Kas Anda</span>
                         </div>
                         <h3 className="text-5xl lg:text-7xl font-black italic tracking-tighter uppercase" style={{ color: t.textPrimary }}>{decision.zone}</h3>
                         <p className="max-w-md leading-relaxed text-sm lg:text-lg" style={{ color: t.textSecondary }}>{decision.action}</p>
@@ -822,10 +831,11 @@ const App = () => {
                   >
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 lg:mb-10 gap-4">
                       <div>
-                        <h4 className="text-xl lg:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                          <Cpu size={20} className={theme.color} /> PROYEKSI ORACLE
+                        <h4 className="text-xl lg:text-2xl font-bold tracking-tight flex items-center gap-2" style={{ color: t.textPrimary }}>
+                          <Cpu size={20} className={theme.color} /> Proyeksi Saldo Bulan Depan
+                          <span className="tooltip-trigger"><Info size={14} className="text-slate-400" /><span className="tooltip-content">Grafik prediksi saldo kas Anda berdasarkan pola transaksi historis.</span></span>
                         </h4>
-                        <p className="text-slate-500 text-xs lg:text-sm">Proyeksi arus kas ensemble deep learning</p>
+                        <p className="text-xs lg:text-sm" style={{ color: t.textMuted }}>Perkiraan arus kas 30 hari ke depan</p>
                       </div>
                       <div className="flex gap-4 lg:gap-6">
                         <div className="flex items-center gap-2 text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-widest">
@@ -870,7 +880,7 @@ const App = () => {
                     className="glass-card rounded-[2rem] p-6 lg:p-10 flex flex-col items-center text-center relative overflow-hidden group transition-all duration-300"
                   >
                     <div className={`absolute top-0 left-0 w-full h-1 ${theme.bg.replace('/10', '')} opacity-50`}></div>
-                    <h4 className="text-[10px] lg:text-xs font-black uppercase tracking-[0.3em] text-slate-500 mb-6 lg:mb-8">Skor Eksklusif AURA</h4>
+                    <h4 className="text-[10px] lg:text-xs font-bold uppercase tracking-widest mb-6 lg:mb-8" style={{ color: t.textMuted }}>Skor Kredit AURA</h4>
                     <div className="relative mb-6 lg:mb-8">
                       <div className="h-40 w-40 lg:h-48 lg:w-48 rounded-full border-8 lg:border-[10px] border-white/5 flex flex-col items-center justify-center relative shadow-inner">
                         <div className={`absolute inset-0 rounded-full border-t-8 lg:border-t-[10px] ${theme.border.replace('border-', 'border-t-').replace('/20', '')} rotate-[45deg] group-hover:rotate-[360deg] transition-transform duration-[3000ms] ease-out`}></div>
@@ -881,18 +891,18 @@ const App = () => {
                     <div className={`${theme.bg} ${theme.border} border px-4 lg:px-6 py-2 rounded-full mb-6 lg:mb-8`}>
                       <span className={`${theme.color} text-xs lg:text-sm font-bold tracking-tight italic uppercase`}>{score.rating}</span>
                     </div>
-                    <div className="w-full space-y-3 lg:space-y-4 mb-6 lg:mb-8">
-                      {Object.entries(score.dimensions).map(([key, val], idx) => (
-                        <div key={key} className="flex flex-col gap-1 lg:gap-1.5">
-                          <div className="flex justify-between text-[8px] lg:text-[10px] font-black uppercase tracking-widest text-slate-500 px-1">
-                            <span>{key}</span>
-                            <span className="text-slate-300">{val}%</span>
-                          </div>
-                          <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                            <motion.div initial={{ width: 0 }} animate={{ width: `${val}%` }} transition={{ duration: 1, delay: 0.5 + (idx * 0.1) }} className={`h-full rounded-full ${val > 80 ? 'bg-emerald-500' : val > 60 ? 'bg-amber-500' : 'bg-rose-500'}`}></motion.div>
-                          </div>
+                    <div className="w-full mb-6 lg:mb-8">
+                      <button 
+                        onClick={() => { navigate('/analytics'); }}
+                        className="w-full text-left p-4 rounded-xl border transition-all hover:shadow-sm flex items-center justify-between group"
+                        style={{ borderColor: t.borderDefault, background: t.hoverBg }}
+                      >
+                        <div>
+                          <p className="text-sm font-semibold" style={{ color: t.textPrimary }}>Lihat Analitik Lanjutan</p>
+                          <p className="text-xs" style={{ color: t.textMuted }}>Stability, Growth, Resilience, Liquidity, Predictability</p>
                         </div>
-                      ))}
+                        <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" style={{ color: t.textMuted }} />
+                      </button>
                     </div>
                     <button 
                       onClick={handleUnlockCapital}
@@ -917,8 +927,8 @@ const App = () => {
                         <Wallet size={20} className="lg:w-6 lg:h-6" />
                       </div>
                     </div>
-                    <p className="text-slate-400 text-xs lg:text-sm font-medium mb-1">Saldo Brankas Pintar</p>
-                    <h3 className="text-2xl lg:text-3xl font-black text-white italic tracking-tighter mb-4">Rp {(hedge.vault_balance || 0).toLocaleString()}</h3>
+                    <p style={{ color: t.textMuted }} className="text-xs lg:text-sm font-medium mb-1">Saldo Brankas Pintar</p>
+                    <h3 className="text-2xl lg:text-3xl font-black italic tracking-tighter mb-4" style={{ color: t.textPrimary }}>Rp {(hedge.vault_balance || 0).toLocaleString()}</h3>
                     <div className="flex items-center gap-2 text-[10px] lg:text-xs text-indigo-400 font-bold group-hover:gap-3 transition-all uppercase tracking-tighter">Kelola Brankas <ChevronRight size={14} /></div>
                   </motion.div>
 
@@ -990,8 +1000,8 @@ const App = () => {
                       <div className="flex items-center gap-3">
                         <div className="p-3 bg-white/5 rounded-2xl"><Wallet className={theme.color} size={32} /></div>
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Total Modal Diamankan</p>
-                          <h2 className="text-5xl font-black text-white italic tracking-tighter">Rp {(hedge.vault_balance || 0).toLocaleString()}</h2>
+                          <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: t.textMuted }}>Total Dana Darurat Tersimpan</p>
+                          <h2 className="text-5xl font-black italic tracking-tighter" style={{ color: t.textPrimary }}>Rp {(hedge.vault_balance || 0).toLocaleString()}</h2>
                         </div>
                       </div>
                       <div className="flex gap-4">
@@ -1024,20 +1034,23 @@ const App = () => {
                   </div>
                 </div>
                 <div className="glass-card p-8 rounded-[2rem]">
-                  <h4 className="text-xl font-bold text-white mb-6">Mutasi Brankas Terbaru</h4>
+                  <h4 className="text-xl font-bold mb-6" style={{ color: t.textPrimary }}>
+                    Mutasi Brankas Terbaru
+                    <span className="tooltip-trigger ml-2"><Info size={14} className="text-slate-400" /><span className="tooltip-content">Sistem otomatis menyisihkan dana darurat saat risiko kas terdeteksi.</span></span>
+                  </h4>
                   <div className="space-y-4">
                     <div className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
                       <div className="flex items-center gap-4">
                         <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg"><ArrowUpRight size={16} /></div>
                         <div>
-                          <p className="text-sm font-bold text-white">Eksekusi Lindung Nilai Berbasis Risiko</p>
-                          <p className="text-[10px] text-slate-500 uppercase font-black">Berhasil • Hari ini 08:00 WIB</p>
+                          <p className="text-sm font-bold" style={{ color: t.textPrimary }}>Penyisihan Dana Darurat Otomatis</p>
+                          <p className="text-[10px] uppercase font-bold" style={{ color: t.textMuted }}>Berhasil • Hari ini 08:00 WIB</p>
                         </div>
                       </div>
                       <p className="text-sm font-black text-emerald-400">+ Rp {hedge.amount_hedged?.toLocaleString()}</p>
                     </div>
                     <div className="text-center py-10">
-                      <p className="text-slate-500 text-sm italic">Mutasi historis dienkripsi melalui AES-256 (Arsitektur Zero Knowledge)</p>
+                      <p className="text-sm italic" style={{ color: t.textMuted }}>Mutasi historis disimpan dengan aman dan terenkripsi.</p>
                     </div>
                   </div>
                 </div>
@@ -1051,8 +1064,8 @@ const App = () => {
                     <div className="h-12 w-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                       <PieChart className="text-indigo-400" />
                     </div>
-                    <h4 className="text-xl font-bold text-white mb-2 italic">Laporan Volatilitas Bulanan</h4>
-                    <p className="text-sm text-slate-500 leading-relaxed mb-6">Tinjauan mendalam tentang pola volatilitas bisnis Anda dan perkembangan Skor AURA selama 30 hari terakhir.</p>
+                    <h4 className="text-xl font-bold mb-2 italic" style={{ color: t.textPrimary }}>Laporan Bulanan</h4>
+                    <p className="text-sm leading-relaxed mb-6" style={{ color: t.textMuted }}>Tinjauan pola keuangan bisnis Anda dan perkembangan Skor AURA selama 30 hari terakhir.</p>
                     <button 
                       onClick={() => { setActiveTab('analytics'); showToast('Mengarahkan ke Analitik Mendalam...', 'info'); }}
                       className="text-xs font-black uppercase tracking-widest text-indigo-400 flex items-center gap-2 hover:gap-3 transition-all"
@@ -1064,8 +1077,8 @@ const App = () => {
                     <div className="h-12 w-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                       <ShieldAlert className="text-emerald-400" />
                     </div>
-                    <h4 className="text-xl font-bold text-white mb-2 italic">Audit Mitigasi Risiko</h4>
-                    <p className="text-sm text-slate-500 leading-relaxed mb-6">Verifikasi tindakan otonom yang diambil oleh agen AURA untuk melindungi modal Anda selama zona berisiko tinggi.</p>
+                    <h4 className="text-xl font-bold mb-2 italic" style={{ color: t.textPrimary }}>Audit Perlindungan Kas</h4>
+                    <p className="text-sm leading-relaxed mb-6" style={{ color: t.textMuted }}>Verifikasi tindakan otomatis yang diambil untuk melindungi keuangan Anda selama periode berisiko.</p>
                     <button 
                       onClick={handleVerifyMitigation}
                       className="text-xs font-black uppercase tracking-widest text-emerald-400 flex items-center gap-2 hover:gap-3 transition-all"
@@ -1076,7 +1089,7 @@ const App = () => {
                 </div>
 
                 <div className="glass-card p-8 rounded-[2rem]">
-                  <h4 className="text-xl font-bold text-white mb-6">Log Kecerdasan Audit</h4>
+                  <h4 className="text-xl font-bold mb-6" style={{ color: t.textPrimary }}>Log Aktivitas</h4>
                   <div className="space-y-4">
                     {auditLogs.map((log, idx) => (
                       <div key={idx} className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/[0.07] transition-colors">

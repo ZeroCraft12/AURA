@@ -1,0 +1,62 @@
+Role: Eksekutif UI/UX Designer dan Frontend Developer.
+Task: Merombak ulang desain antarmuka web-dashboard aplikasi manajemen keuangan UMKM bernama "AURA". Prototipe saat ini memiliki visual yang terlalu futuristik dan memuat banyak jargon teknis komputasi. Tugas Anda adalah mengubahnya menjadi desain light mode yang bersih, mudah diakses, berorientasi mobile-first, dan berfokus pada reduksi beban kognitif pengguna.
+
+Spesifikasi Desain dan Komponen:
+
+1. Tema Warna dan Estetika
+
+Mode Tampilan: Gunakan Light Mode. Latar belakang menggunakan warna putih solid atau abu-abu sangat muda untuk memberikan kontras yang nyaman bagi mata.
+
+Palet Warna: Hapus semua warna neon. Gunakan warna biru standar (Trust Blue) sebagai warna primer aplikasi. Gunakan warna hijau standar untuk metrik positif atau status "Aman". Gunakan warna merah untuk peringatan kritis atau status "Bahaya".
+
+Gaya Visual: Terapkan desain clean dan minimalis. Hindari elemen visual yang menyerupai terminal perintah atau aplikasi trading kripto.
+
+2. Penyesuaian Copywriting
+
+Ubah teks "Kecerdasan Finansial" menjadi "Ringkasan Bisnis".
+
+Ubah teks "Proyeksi arus kas ensemble deep learning" menjadi "Proyeksi Saldo Bulan Depan".
+
+Ubah teks "Data Terenkripsi AES-256" menjadi "Riwayat Transaksi Aman".
+
+Pastikan seluruh teks menggunakan bahasa bisnis operasional sehari-hari dan bukan terminologi arsitektur perangkat lunak.
+
+3. Hierarki Visual dan Dasbor Utama
+
+Terapkan progressive disclosure. Pindahkan lima metrik analitik mendalam (Stability, Growth, Resilience, Liquidity, Predictability) dari halaman utama ke dalam sub-menu khusus bernama "Analitik Lanjutan".
+
+Susun ulang dasbor utama agar hanya menampilkan tiga informasi fundamental:
+
+Indikator Status Kas Saat Ini (berupa visualisasi sederhana: Aman, Waspada, atau Bahaya).
+
+Nominal Total Dana Darurat di Brankas Pintar.
+
+Grafik sederhana Proyeksi Saldo Bulan Depan.
+
+4. Optimasi Empty State (Kondisi Layar Kosong)
+
+Pada bagian "Riwayat Mutasi", jangan gunakan teks kosong saat data tidak tersedia.
+
+Tambahkan ilustrasi minimalis (seperti ikon buku kas atau dompet).
+
+Tempatkan tombol Call to Action (CTA) berukuran sedang di bawah ilustrasi dengan label "Unggah Mutasi Bank".
+
+5. Alur Unggah Data
+
+Pada halaman "Upload Mutasi Bank", tambahkan tombol sekunder untuk mengunduh "Template Format Data (Excel/CSV)".
+
+Tampilkan tabel visual atau diagram blok yang mencontohkan struktur kolom yang wajib diisi oleh pengguna (contoh kolom: Tanggal, Keterangan, Pemasukan, Pengeluaran).
+
+6. Elemen Edukasi Kontekstual
+
+Sediakan tooltip edukasi dengan menempatkan ikon "i" (informasi) di sebelah judul fitur khusus seperti "Smart Vault" atau "Oracle Forecast".
+
+Atur fungsi hover atau click pada ikon tersebut untuk menampilkan teks penjelasan singkat satu kalimat. Contoh deskripsi: "Sistem otomatis menyisihkan dana darurat saat risiko kas terdeteksi."
+
+7. Komponen AURA Assistant (Chatbot)
+
+Ganti opsi chip pertanyaan bawaan yang bersifat generik dengan skenario operasional nyata.
+
+Tampilkan chip pertanyaan 1: "Apakah aman jika saya mengeluarkan Rp 5 juta untuk stok barang besok?"
+
+Tampilkan chip pertanyaan 2: "Kapan kas saya diprediksi akan habis bulan ini?"
